@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    @apply bg-slate-950 text-slate-100;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-slate-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-xl;
+  }
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+  .input {
+    @apply bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 w-full;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+  .status-indexed { @apply badge bg-emerald-900/50 text-emerald-400 border border-emerald-800; }
+  .status-processing { @apply badge bg-amber-900/50 text-amber-400 border border-amber-800; }
+  .status-failed { @apply badge bg-red-900/50 text-red-400 border border-red-800; }
+  .priority-critical { @apply badge bg-red-900/60 text-red-300 border border-red-700; }
+  .priority-high { @apply badge bg-orange-900/60 text-orange-300 border border-orange-700; }
+  .priority-medium { @apply badge bg-amber-900/60 text-amber-300 border border-amber-700; }
+  .priority-low { @apply badge bg-slate-700 text-slate-300 border border-slate-600; }
+}
+
+/* Graph canvas */
+.graph-container canvas { border-radius: 12px; }
+
+/* Typing animation */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor-blink { animation: blink 1s infinite; }
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.pulse-ring::before {
+  content:''; position:absolute; inset:-4px;
+  border-radius:50%; border:2px solid currentColor;
+  animation: pulse-ring 1.5s infinite;
+}
